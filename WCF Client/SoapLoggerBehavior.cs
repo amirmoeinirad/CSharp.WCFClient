@@ -9,6 +9,7 @@ namespace WcfClient
 {
     // This class adds the SoapLogger message inspector to the WCF client endpoint.
     // It enables logging of SOAP requests and responses without modifying the service or client proxy logic.
+    // In other words, SoapLogger is called automatically by WCF for each SOAP message sent or received by the client.
     public class SoapLoggerBehavior : IEndpointBehavior
     {
         // This method is called by WCF to allow adding custom binding parameters.

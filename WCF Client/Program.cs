@@ -9,6 +9,8 @@
 // The proxy class is generated from the service's metadata (WSDL).
 
 using System;
+using System.Net;
+
 
 // This namespace is created automatically when adding a Connected Service.
 // 'WCF_Client' is extracted from the name of the folder in which the service resides.
@@ -26,24 +28,26 @@ namespace WcfClient
 
 
             // The 'HelloServiceClient' class is generated automatically by adding a Connected Service.
-            // In other words, this class is automatically generated from the service's metadata: Service Name + Client.
+            // In other words, this class is automatically generated from the service's metadata with this name: Service Name + Client.
             // WSDL (Web Services Description Language) is used to describe the service's metadata.
             // HelloServiceClient is the proxy class that lets the client call the service as if it were a local objec,
             // hiding all SOAP/HTTP communication details.
             // The proxy converts the call into a SOAP XML message, sends it over HTTP to the WCF service.
             // The service processes the request, returns a SOAP XML response, which the proxy converts back into a C# string.
-            // If the WCF server is not running, the following line will throw an exception.            
+            // If the WCF server/service is not running, the following line will throw an exception.            
             var client = new HelloServiceClient();
             
             Console.WriteLine("WCF Client was created.");
+            Console.WriteLine("\n-----------------------");
 
             client.Endpoint.EndpointBehaviors.Add(new SoapLoggerBehavior());
 
             string result = client.SayHello("Amir");
-            Console.WriteLine(result);
+            Console.WriteLine("\nResponse from WCF Service: " + result);
+            Console.WriteLine("\n-----------------------");
 
             client.Close();
-            Console.WriteLine("\nClient was closed.");
+            Console.WriteLine("\nWCF Client was closed.");
 
 
             Console.WriteLine("\nDone.");
